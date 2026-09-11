@@ -1,0 +1,1 @@
+"""VisionAssist FastAPI application package."""

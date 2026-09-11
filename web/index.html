@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#07111f">
+    <title>VisionAssist AI</title>
+    <link rel="stylesheet" href="/web/styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <header>
+        <p class="eyebrow">VisionAssist AI</p>
+        <h1>See the moment. Hear what matters.</h1>
+        <p id="status" aria-live="polite">Ready. Start the camera to begin.</p>
+      </header>
+
+      <section class="camera-panel" aria-label="Camera preview">
+        <video id="camera" autoplay playsinline muted></video>
+        <div class="camera-overlay"><span id="live-dot"></span><span id="camera-label">Camera off</span></div>
+      </section>
+
+      <section class="controls" aria-label="Camera controls">
+        <button id="start-camera" class="primary" type="button">Start camera</button>
+        <button id="capture" type="button" disabled>Capture &amp; analyze</button>
+        <button id="live-mode" type="button" disabled aria-pressed="false">Start live mode</button>
+        <button id="listen" type="button">Start listening</button>
+      </section>
+
+      <section class="settings" aria-label="Accessibility settings">
+        <label>Speech rate <output id="rate-value">1.0×</output><input id="speech-rate" type="range" min="0.6" max="1.4" value="1" step="0.1"></label>
+        <label><input id="large-text" type="checkbox"> Large text</label>
+        <label><input id="high-contrast" type="checkbox"> High contrast</label>
+      </section>
+
+      <section class="location" aria-label="Location status">
+        <strong>GPS</strong><span id="location-text">Location not requested.</span><button id="location" type="button">Share location</button>
+      </section>
+
+      <section id="results" hidden aria-live="polite">
+        <article><h2>Spoken response</h2><p id="response">—</p></article>
+        <article><h2>Scene</h2><p id="scene">—</p></article>
+        <article><h2>Text found</h2><p id="ocr">—</p></article>
+        <article><h2>Priority objects</h2><ul id="objects"></ul></article>
+        <details><summary>Full Florence caption</summary><p id="caption">—</p></details>
+      </section>
+    </main>
+    <script src="/web/app.js"></script>
+  </body>
+</html>

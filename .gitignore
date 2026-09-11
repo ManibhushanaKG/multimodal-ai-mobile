@@ -1,0 +1,45 @@
+# ==========================
+# Python Virtual Environment
+# ==========================
+.venv/
+venv/
+ENV/
+env/
+
+# Python Cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Temporary Runtime Files
+temp*
+*.mp3
+*.wav
+*.log
+
+# IDE Files
+.vscode/
+.idea/
+.cursor/
+
+# Test / Build Cache
+.pytest_cache/
+.cache/
+.mypy_cache/
+.ruff_cache/
+.streamlit/cache/
+
+# Hugging Face cache (downloaded Florence models)
+.cache/huggingface/
+
+# Environment Variables
+.env
+.env.*
+.streamlit/secrets.toml
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# Jupyter
+.ipynb_checkpoints/

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+      :root { color-scheme: dark; font-family: system-ui, sans-serif; }
+      body { margin: 0; background: #101827; color: #eaf2ff; }
+      main { padding: 14px; border-radius: 12px; }
+      button { margin-top: 10px; min-height: 46px; padding: 8px 14px; border: 0; border-radius: 8px; background: #3b82f6; color: white; font: inherit; font-weight: 650; }
+      #status { margin-top: 5px; color: #c7d8f7; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <strong>Voice mode</strong>
+      <div id="status" aria-live="polite">Ready for “Hey VisionAssist”.</div>
+      <button id="listen" type="button">🎙 Start listening</button>
+    </main>
+    <script>
+      const status = document.getElementById("status");
+      const button = document.getElementById("listen");
+      let latest = {};
+      let lastSpoken = "";
+
+      function send(type, payload = {}) {
+        window.parent.postMessage({ isStreamlitMessage: true, type, ...payload }, "*");
+      }
+
+      function setHeight() { send("streamlit:setFrameHeight", { height: document.body.scrollHeight }); }
+
+      function speak(text) {
+        if (!text || text === lastSpoken || !("speechSynthesis" in window)) return;
+        lastSpoken = text;
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.rate = Number(latest.speech_rate || 1);
+        const preferred = latest.voice_name || "";
+        const voice = speechSynthesis.getVoices().find(item => item.name === preferred)
+          || speechSynthesis.getVoices().find(item => item.lang === "en-IN");
+        if (voice) utterance.voice = voice;
+        speechSynthesis.cancel();
+        speechSynthesis.speak(utterance);
+      }
+
+      button.addEventListener("click", () => {
+        const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!Recognition) { status.textContent = "Speech recognition is not supported by this browser."; return; }
+        const recognition = new Recognition();
+        recognition.lang = "en-IN";
+        recognition.continuous = false;
+        recognition.interimResults = false;
+        status.textContent = "Listening…";
+        recognition.start();
+        recognition.onresult = event => {
+          const transcript = event.results[0][0].transcript.trim();
+          const normalized = transcript.toLowerCase();
+          if (!normalized.includes("hey visionassist")) {
+            status.textContent = `Heard: ${transcript}. Say “Hey VisionAssist” first.`;
+            return;
+          }
+          const command = normalized.replace("hey visionassist", "").trim();
+          status.textContent = command ? `Command: ${command}` : "Wake word heard. Say a command.";
+          if (command) send("streamlit:setComponentValue", { value: { transcript: command, recordedAt: Date.now() } });
+        };
+        recognition.onerror = () => { status.textContent = "Could not hear a command. Try again."; };
+      });
+
+      window.addEventListener("message", event => {
+        if (event.data?.type !== "streamlit:render") return;
+        latest = event.data.args || {};
+        speak(latest.response);
+        setHeight();
+      });
+      send("streamlit:componentReady", { apiVersion: 1 });
+      window.addEventListener("resize", setHeight);
+      setHeight();
+    </script>
+  </body>
+</html>
