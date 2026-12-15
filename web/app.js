@@ -31,7 +31,7 @@ async function startCamera(options = {}) {
     video.srcObject = stream; await video.play(); toggleCameraState(true);
     setStatus("Camera ready. Say Start to activate me.", { speak: announce }); return true;
   } catch (_) {
-    setStatus("Camera permission was denied or the camera is unavailable.", { speak: announceErrors }); return false;
+    setStatus("Camera permission was denied or the camera is unavailable.", { speak: announceErrors });  return false;
   }
 }
 function frameBlob() {

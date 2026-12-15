@@ -7,7 +7,7 @@ def generate_assets():
     icons_dir = os.path.join(base_dir, "icons")
     os.makedirs(logo_dir, exist_ok=True)
     os.makedirs(icons_dir, exist_ok=True)
-
+    #aaa
     # 1. Generate App Logo PNG (256x256)
     img = Image.new("RGBA", (256, 256), (15, 23, 42, 255))
     draw = ImageDraw.Draw(img)
